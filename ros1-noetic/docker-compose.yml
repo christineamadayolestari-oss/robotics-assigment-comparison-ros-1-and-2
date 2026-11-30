@@ -1,0 +1,16 @@
+services:
+  ros1-noetic:
+    build: .
+    container_name: tb3_ros1_noetic
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - TURTLEBOT3_MODEL=burger
+      # Uncomment below if Gazebo crashes or shows a black screen without GPU acceleration
+      # - LIBGL_ALWAYS_SOFTWARE=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./maps:/root/maps:rw
+    stdin_open: true
+    tty: true
